@@ -1,0 +1,19 @@
+{
+  "id": null,
+  "name": "FOF quick extract",
+  "description": "parse → analyze → save",
+  "nodes": [
+    { "id": "s", "name": "Start", "type": "START", "x": 40, "y": 140, "parameter": null, "data": {} },
+    { "id": "parse", "name": "Parse", "type": "CONTENT_EXTRACT", "x": 280, "y": 180, "parameter": null, "data": {} },
+    { "id": "llm", "name": "Analyze", "type": "LLM_ANALYZE", "x": 520, "y": 140, "parameter": null, "data": {}, "config": { "temperature": 0, "max_tokens": 2048, "max_pages": 1, "provider": "local", "model": "qwen3.5:9b-mlx" } },
+    { "id": "sink", "name": "Save", "type": "DATA_SINK", "x": 760, "y": 180, "parameter": null, "data": {} },
+    { "id": "e", "name": "End", "type": "END", "x": 1000, "y": 140, "parameter": null, "data": {} }
+  ],
+  "edges": [
+    { "id": "e1", "source": "s", "target": "parse" },
+    { "id": "e2", "source": "parse", "target": "llm" },
+    { "id": "e3", "source": "llm", "target": "sink" },
+    { "id": "e4", "source": "sink", "target": "e" }
+  ],
+  "parameters": {}
+}

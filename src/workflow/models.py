@@ -35,6 +35,7 @@ class WorkflowNode(BaseModel):
     y: int = Field(..., description="Y coordinate of the node")
     parameter: str | None = Field(default=None, description="Parameter for the node")
     data: dict = Field(default_factory=dict, description="arbitrary data of the node")
+    config: dict = Field(default_factory=dict, description="Node-specific configuration")
 
 class WorkflowEdge(BaseModel):
     """Represents an edge/connection between workflow nodes."""
